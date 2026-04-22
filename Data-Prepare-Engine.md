@@ -104,13 +104,13 @@ Promotes the first row as column headers.
 
 **Example:**
 
-`Before:
-Row1: Name | Age
-Row2: John | 30
+> Before:
+> Row1: Name | Age
+> Row2: John | 30
 
-After:
-Columns: Name, Age
-Data: John, 30`
+> After:
+> Columns: Name, Age
+> Data: John, 30
 
 
 ---
@@ -136,18 +136,29 @@ Steps are stored in PostgreSQL as JSON.
   }
 ]
 
-Key Characteristics
-Ordered list (sequence matters)
-Stored per workflow_id
-Stored only after successful execution
-📸 Snapshot Strategy (Optional)
+***
+
+**Key Characteristics**
+* Ordered list (sequence matters)
+* Stored per workflow_id
+* Stored only after successful execution
+
+***
+
+
+📸 **Snapshot Strategy (Optional)**
 
 Snapshots store intermediate states of data.
 
-Why Snapshots?
-Faster replay (optional optimization)
-Debugging visibility
-Undo support (optional path)
+***
+
+**Why Snapshots?**
+* Faster replay (optional optimization)
+* Debugging visibility
+* Undo support (optional path)
+
+***
+
 
 <html>
 <body>
@@ -161,15 +172,23 @@ Steps + Snapshots | Faster replay | More storage
 </body>
 </html>
 
+***
+
+
 🔁 Replay Engine Integration
 
 Replay is tightly coupled with Data Prepare Engine.
 
+***
+
+
 **Replay Process**
-Load original dataset
-Fetch steps from database
-Apply steps sequentially
-Return final dataset
+1. Load original dataset
+2. Fetch steps from database
+3. Apply steps sequentially
+4. Return final dataset
+
+***
 
 **Key Guarantee**
 
@@ -213,50 +232,9 @@ Undo is implemented via replay.
 ---
 
 ### Example
-
-Step1 → Success
-Step2 → Success
-Step3 → Fails ❌
-
-Result:
-
-Only Step1 and Step2 are stored
-Step3 is discarded
-
-
----
-
-## 🔐 Data Integrity Guarantees
-
-The engine enforces strict integrity rules:
-
-- No partial step persistence
-- No corrupted intermediate states
-- Replay is the only source of truth
-
----
-
-## ⚙️ Deterministic Function Design
-
-Each transformation function must follow:
-
----
-
-### Rules
-
-1. Input → Output only (no side effects)
-2. No randomness
-3. No external dependency
-4. Same input always produces same output
-
----
-
-### Example (Pseudo-code)
-
-```python
-def delete_column(data, column_name):
-    return [remove_column(row, column_name) for row in data]
-
+> Step1 → Success
+> Step2 → Success
+> Step3 → Fails ❌
 
 
 
